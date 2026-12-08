@@ -23,7 +23,7 @@ function toIso(s) {
 }
 
 const decode = (s) =>
-  s.replace(/&amp;/g, '&').replace(/&middot;/g, '·').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+  s.replace(/&#8203;|​/g, '').replace(/&amp;/g, '&').replace(/&middot;/g, '·').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
 
 // ── 도미노피자 (EUC-KR). 목록에는 행사명만, 기간은 상세 페이지 meta 에 있음 ──
@@ -112,6 +112,10 @@ const BRANDS = [
   { id: 'goobne', name: '굽네치킨', category: 'chicken', officialUrl: 'https://www.goobne.co.kr/brd/event/list_p', fetch: fetchGoobne },
 ];
 
+/** 행사명으로 신메뉴 소식인지 할인/혜택인지 나눈다. 새 키워드는 여기에 추가. */
+const NEW_WORDS = /신제품|신메뉴|신상|NEW|출시|Coming soon|런칭|론칭/i;
+const classify = (title) => (NEW_WORDS.test(title) ? "new" : "deal");
+
 const kstToday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 
 async function main() {
@@ -134,7 +138,7 @@ async function main() {
         .filter((e) => !e.end || e.end >= today)
         .sort((a, c) => (a.end ?? '9999').localeCompare(c.end ?? '9999'));
       if (events.length === 0) throw new Error('이벤트를 하나도 찾지 못함(페이지 구조 변경 의심)');
-      brands.push({ ...meta, ok: true, events });
+      brands.push({ ...meta, ok: true, events: events.map((e) => ({ ...e, kind: classify(e.title) })) });
       anyOk = true;
       console.log(`✔ ${b.name}: ${events.length}건`);
     } catch (err) {

@@ -12,6 +12,8 @@ export type EventItem = {
   url: string;
   /** 이벤트 배너 이미지 주소, 없으면 null */
   image?: string | null;
+  /** new: 신메뉴 소식, deal: 할인·혜택 (없으면 deal 로 취급) */
+  kind?: 'new' | 'deal';
 };
 
 export type Brand = {

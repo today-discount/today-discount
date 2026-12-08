@@ -15,8 +15,14 @@ import {
 } from '@/data/events';
 
 const KST_OFFSET_MS = 9 * 3600e3;
-/** 마감까지 이 일수 이하로 남으면 "마감 임박"에 모아서 보여준다. */
+/** 마감까지 이 일수 이하로 남으면 D-day 배지를 빨갛게 보여준다. */
 const URGENT_DAYS = 3;
+
+type Kind = 'new' | 'deal';
+const KINDS: { key: Kind; label: string; icon: string }[] = [
+  { key: 'deal', label: '할인', icon: '🏷️' },
+  { key: 'new', label: '신메뉴', icon: '✨' },
+];
 
 function todayKst(): string {
   return new Date(Date.now() + KST_OFFSET_MS).toISOString().slice(0, 10);
@@ -103,19 +109,12 @@ function EventCard({ entry }: { entry: Entry }) {
   );
 }
 
-function SectionTitle({ children, count }: { children: string; count: number }) {
-  return (
-    <Text style={styles.sectionTitle} accessibilityRole="header">
-      {children} <Text style={styles.sectionCount}>{count}</Text>
-    </Text>
-  );
-}
-
 type Props = { title: string; category: Category };
 
 export function EventsScreen({ title, category }: Props) {
   const [data, setData] = useState<EventsData>(bundledEvents);
   const [selected, setSelected] = useState<string>('all');
+  const [kind, setKind] = useState<Kind>('deal');
 
   useEffect(() => {
     let alive = true;
@@ -128,23 +127,23 @@ export function EventsScreen({ title, category }: Props) {
   const brands = useMemo(() => data.brands.filter((b) => b.category === category), [data, category]);
   const visible = selected === 'all' ? brands : brands.filter((b) => b.id === selected);
 
-  const { urgent, rest } = useMemo(() => {
-    const entries: Entry[] = visible.flatMap((brand) => brand.events.map((event) => ({ brand, event })));
+  const { entries, counts } = useMemo(() => {
+    const all: Entry[] = visible.flatMap((brand) => brand.events.map((event) => ({ brand, event })));
+    const kindOf = (e: Entry): Kind => e.event.kind ?? 'deal';
     // 끝나는 날이 가까운 순, 종료일 없는 이벤트는 맨 뒤
-    entries.sort((a, b) => (a.event.end ?? '9999').localeCompare(b.event.end ?? '9999'));
-    const isUrgent = (e: Entry) => {
-      const left = daysLeft(e.event);
-      return left !== null && left <= URGENT_DAYS;
+    const sorted = [...all].sort((a, b) => (a.event.end ?? '9999').localeCompare(b.event.end ?? '9999'));
+    return {
+      entries: sorted.filter((e) => kindOf(e) === kind),
+      counts: { new: all.filter((e) => kindOf(e) === 'new').length, deal: all.filter((e) => kindOf(e) === 'deal').length },
     };
-    return { urgent: entries.filter(isUrgent), rest: entries.filter((e) => !isUrgent(e)) };
-  }, [visible]);
+  }, [visible, kind]);
 
   const failed = brands.filter((b) => !b.ok);
 
   return (
     <View style={styles.container}>
       <SafeAreaView style={styles.safeArea} edges={['top']}>
-        <ScrollView contentContainerStyle={styles.content} stickyHeaderIndices={brands.length > 1 ? [1] : []}>
+        <ScrollView contentContainerStyle={styles.content} stickyHeaderIndices={[1]}>
           <View style={styles.header}>
             <Text style={styles.title} accessibilityRole="header">
               {title}
@@ -152,9 +151,27 @@ export function EventsScreen({ title, category }: Props) {
             <Text style={styles.updated}>마지막 갱신일 {fullDateKst(data.updatedAt)}</Text>
           </View>
 
-          {/* 브랜드 선택 칩 (브랜드가 2개 이상일 때만) */}
-          {brands.length > 1 ? (
-            <View style={styles.chipBar}>
+          {/* 신메뉴/할인 전환 + 브랜드 선택 칩 (스크롤해도 위에 고정) */}
+          <View style={styles.chipBar}>
+            <View style={styles.segment}>
+              {KINDS.map((k) => {
+                const on = kind === k.key;
+                return (
+                  <Pressable
+                    key={k.key}
+                    onPress={() => setKind(k.key)}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: on }}
+                    style={[styles.segmentBtn, on && styles.segmentBtnOn]}>
+                    <Text style={styles.segmentIcon}>{k.icon}</Text>
+                    <Text style={[styles.segmentText, on && styles.segmentTextOn]}>
+                      {k.label} {counts[k.key]}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            {brands.length > 1 ? (
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
                 {[{ id: 'all', name: '전체' }, ...brands].map((b) => {
                   const on = selected === b.id;
@@ -170,8 +187,8 @@ export function EventsScreen({ title, category }: Props) {
                   );
                 })}
               </ScrollView>
-            </View>
-          ) : null}
+            ) : null}
+          </View>
 
           <View style={styles.list}>
             {failed.length > 0 && (
@@ -185,27 +202,12 @@ export function EventsScreen({ title, category }: Props) {
                 <Text style={styles.emptyTitle}>준비 중이에요</Text>
                 <Text style={styles.empty}>곧 {title} 브랜드가 추가될 예정이에요.</Text>
               </View>
-            ) : urgent.length + rest.length === 0 ? (
-              <Text style={styles.empty}>진행 중인 이벤트가 없어요.</Text>
+            ) : entries.length === 0 ? (
+              <Text style={styles.empty}>
+                {kind === 'new' ? '새로 나온 메뉴 소식이 없어요.' : '진행 중인 할인이 없어요.'}
+              </Text>
             ) : (
-              <>
-                {urgent.length > 0 && (
-                  <>
-                    <SectionTitle count={urgent.length}>🔥 마감 임박</SectionTitle>
-                    {urgent.map((e) => (
-                      <EventCard key={e.event.url} entry={e} />
-                    ))}
-                  </>
-                )}
-                {rest.length > 0 && (
-                  <>
-                    <SectionTitle count={rest.length}>진행 중인 이벤트</SectionTitle>
-                    {rest.map((e) => (
-                      <EventCard key={e.event.url} entry={e} />
-                    ))}
-                  </>
-                )}
-              </>
+              entries.map((e) => <EventCard key={e.event.url} entry={e} />)
             )}
 
             {/* 공식 이벤트 목록 전체 보기 */}
@@ -238,7 +240,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 32, lineHeight: 40, fontWeight: '800', color: '#111111' },
   updated: { fontSize: 15, color: '#4A4A4A' },
 
-  chipBar: { backgroundColor: '#F2F4F6', paddingVertical: Spacing.two },
+  chipBar: { backgroundColor: '#F2F4F6', paddingVertical: Spacing.two, gap: Spacing.two },
   chips: { paddingHorizontal: Spacing.three, gap: Spacing.two },
   chip: {
     paddingHorizontal: 18,
@@ -253,8 +255,26 @@ const styles = StyleSheet.create({
   chipTextOn: { color: '#FFFFFF' },
 
   list: { paddingHorizontal: Spacing.three, gap: Spacing.three, paddingTop: Spacing.two },
-  sectionTitle: { fontSize: 22, lineHeight: 30, fontWeight: '800', color: '#111111', marginTop: Spacing.two },
-  sectionCount: { color: '#6B7280', fontWeight: '700' },
+  segment: {
+    flexDirection: 'row',
+    marginHorizontal: Spacing.three,
+    backgroundColor: '#E3E6EA',
+    borderRadius: 14,
+    padding: 4,
+  },
+  segmentBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 12,
+    borderRadius: 10,
+  },
+  segmentBtnOn: { backgroundColor: '#FFFFFF' },
+  segmentIcon: { fontSize: 18 },
+  segmentText: { fontSize: 17, fontWeight: '700', color: '#5F6368' },
+  segmentTextOn: { color: '#111111' },
 
   card: {
     backgroundColor: '#FFFFFF',

@@ -10,6 +10,8 @@ export type EventItem = {
   end: string | null;
   /** 해당 이벤트의 공식 페이지 */
   url: string;
+  /** 이벤트 배너 이미지 주소, 없으면 null */
+  image?: string | null;
 };
 
 export type Brand = {

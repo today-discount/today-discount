@@ -30,10 +30,12 @@ const decode = (s) =>
 async function fetchDominos() {
   const base = 'https://web.dominos.co.kr/event';
   const html = await getText(`${base}/list?gubun=E0200`, 'euc-kr');
-  const items = [...html.matchAll(/goViewHtml\('\d+','(\d+)','[^']*','E0200'\);[\s\S]*?alt="([^"]*)"/g)];
+  const items = [
+    ...html.matchAll(/goViewHtml\('\d+','(\d+)','[^']*','E0200'\);[\s\S]*?data-src="([^"]*)"[^>]*alt="([^"]*)"/g),
+  ];
   const seen = new Set();
   const events = [];
-  for (const [, seq, alt] of items) {
+  for (const [, seq, image, alt] of items) {
     if (seen.has(seq)) continue;
     seen.add(seq);
     const url = `${base}/viewHtml?seq=${seq}&gubun=E0200`;
@@ -46,7 +48,7 @@ async function fetchDominos() {
     } catch {
       /* 기간만 비워 둠 */
     }
-    events.push({ title: decode(alt), start, end, url });
+    events.push({ title: decode(alt), start, end, url, image });
   }
   return events;
 }
@@ -58,6 +60,12 @@ async function fetchKyochon() {
   const seen = new Set();
   for (let page = 1; page <= 5; page++) {
     const html = await getText(`${base}/ing.asp?page=${page}`);
+    const images = new Map(
+      [...html.matchAll(/<a href="ing_view\.asp\?event_seq=(\d+)"><img src="([^"]+)"/g)].map(([, s, src]) => [
+        s,
+        new URL(encodeURI(decode(src)), 'https://www.kyochon.com/event/').href,
+      ]),
+    );
     const found = [
       ...html.matchAll(/<dt><a href="ing_view\.asp\?event_seq=(\d+)">([^<]*)<\/a><\/dt>\s*<dd>[^<]*?(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})/g),
     ];
@@ -66,7 +74,13 @@ async function fetchKyochon() {
       if (seen.has(seq)) continue;
       seen.add(seq);
       added++;
-      events.push({ title: decode(title), start, end: toIso(end), url: `${base}/ing_view.asp?event_seq=${seq}` });
+      events.push({
+        title: decode(title),
+        start,
+        end: toIso(end),
+        url: `${base}/ing_view.asp?event_seq=${seq}`,
+        image: images.get(seq) ?? null,
+      });
     }
     if (added === 0) break;
   }
@@ -88,6 +102,7 @@ async function fetchGoobne() {
     start: toIso(b.s_time),
     end: toIso(b.e_time),
     url: `https://www.goobne.co.kr/brd/event/view_p?seq=${encodeURIComponent(b.seq)}`,
+    image: b.file01 ? new URL(b.file01, 'https://www.goobne.co.kr').href : null,
   }));
 }
 

@@ -1,5 +1,6 @@
+import { Image } from 'expo-image';
 import * as WebBrowser from 'expo-web-browser';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -14,6 +15,8 @@ import {
 } from '@/data/events';
 
 const KST_OFFSET_MS = 9 * 3600e3;
+/** 마감까지 이 일수 이하로 남으면 "마감 임박"에 모아서 보여준다. */
+const URGENT_DAYS = 3;
 
 function todayKst(): string {
   return new Date(Date.now() + KST_OFFSET_MS).toISOString().slice(0, 10);
@@ -37,59 +40,74 @@ function periodText(e: EventItem): string {
   return '기간 정보 없음';
 }
 
-/** 마감까지 남은 날짜를 눈에 띄는 배지로 보여준다. */
-function deadline(e: EventItem): { label: string; urgent: boolean } | null {
-  if (!e.end) return { label: '상시', urgent: false };
-  const left = daysBetween(todayKst(), e.end);
-  if (left < 0) return null;
-  if (left === 0) return { label: '오늘 마감', urgent: true };
-  return { label: `D-${left}`, urgent: left <= 3 };
+/** 마감까지 남은 일수. 종료일이 없으면 null. */
+function daysLeft(e: EventItem): number | null {
+  return e.end ? daysBetween(todayKst(), e.end) : null;
 }
 
-const open = (url: string) => WebBrowser.openBrowserAsync(url);
+function badgeLabel(left: number | null): string {
+  if (left === null) return '상시';
+  if (left <= 0) return '오늘 마감';
+  return `D-${left}`;
+}
 
-function EventCard({ event }: { event: EventItem }) {
-  const badge = deadline(event);
+// 안드로이드에서 앱과 같은 작업(task)으로 열어, 뒤로가기를 누르면 바로 앱으로 돌아오게 한다.
+const open = (url: string) => WebBrowser.openBrowserAsync(url, { createTask: false });
+
+/** 브랜드별 대표 색. 새 브랜드는 기본색(회색)으로 나오며, 원하면 여기에 추가. */
+const BRAND_COLORS: Record<string, string> = {
+  dominos: '#0B5FB4',
+  kyochon: '#C8741A',
+  goobne: '#D9421C',
+};
+const brandColor = (id: string) => BRAND_COLORS[id] ?? '#444444';
+
+type Entry = { brand: Brand; event: EventItem };
+
+function EventCard({ entry }: { entry: Entry }) {
+  const { brand, event } = entry;
+  const left = daysLeft(event);
+  const urgent = left !== null && left <= URGENT_DAYS;
   return (
     <Pressable
       onPress={() => open(event.url)}
       accessibilityRole="link"
-      accessibilityLabel={`${event.title}, ${periodText(event)}. 공식 페이지 열기`}
+      accessibilityLabel={`${brand.name}, ${event.title}, ${periodText(event)}. 공식 페이지 열기`}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
-      <View style={styles.cardTop}>
-        <Text style={styles.period}>{periodText(event)}</Text>
-        {badge && (
-          <View style={[styles.badge, badge.urgent && styles.badgeUrgent]}>
-            <Text style={[styles.badgeText, badge.urgent && styles.badgeTextUrgent]}>{badge.label}</Text>
-          </View>
+      <View>
+        {event.image ? (
+          <Image
+            source={{ uri: event.image }}
+            style={styles.banner}
+            contentFit="cover"
+            transition={150}
+            accessibilityIgnoresInvertColors
+          />
+        ) : (
+          <View style={styles.banner} />
         )}
+        <View style={[styles.brandTag, { backgroundColor: brandColor(brand.id) }]}>
+          <Text style={styles.brandTagText}>{brand.name}</Text>
+        </View>
+        <View style={[styles.badge, urgent && styles.badgeUrgent]}>
+          <Text style={[styles.badgeText, urgent && styles.badgeTextUrgent]}>{badgeLabel(left)}</Text>
+        </View>
       </View>
-      <Text style={styles.eventTitle}>{event.title}</Text>
-      <Text style={styles.link}>공식 페이지에서 보기 ›</Text>
+      <View style={styles.cardBody}>
+        <Text style={styles.eventTitle} numberOfLines={2}>
+          {event.title}
+        </Text>
+        <Text style={styles.period}>{periodText(event)}</Text>
+      </View>
     </Pressable>
   );
 }
 
-function BrandSection({ brand }: { brand: Brand }) {
+function SectionTitle({ children, count }: { children: string; count: number }) {
   return (
-    <View style={styles.section}>
-      <View style={styles.sectionHeader}>
-        <Text style={styles.brandName} accessibilityRole="header">
-          {brand.name}
-        </Text>
-        <Pressable onPress={() => open(brand.officialUrl)} hitSlop={8} accessibilityRole="link">
-          <Text style={styles.link}>전체 보기 ›</Text>
-        </Pressable>
-      </View>
-      {!brand.ok && (
-        <Text style={styles.warn}>오늘은 새 정보를 가져오지 못해 이전 정보를 보여드려요.</Text>
-      )}
-      {brand.events.length === 0 ? (
-        <Text style={styles.empty}>진행 중인 이벤트가 없어요.</Text>
-      ) : (
-        brand.events.map((e) => <EventCard key={e.url} event={e} />)
-      )}
-    </View>
+    <Text style={styles.sectionTitle} accessibilityRole="header">
+      {children} <Text style={styles.sectionCount}>{count}</Text>
+    </Text>
   );
 }
 
@@ -97,6 +115,7 @@ type Props = { title: string; category: Category };
 
 export function EventsScreen({ title, category }: Props) {
   const [data, setData] = useState<EventsData>(bundledEvents);
+  const [selected, setSelected] = useState<string>('all');
 
   useEffect(() => {
     let alive = true;
@@ -106,25 +125,100 @@ export function EventsScreen({ title, category }: Props) {
     };
   }, []);
 
-  const brands = data.brands.filter((b) => b.category === category);
+  const brands = useMemo(() => data.brands.filter((b) => b.category === category), [data, category]);
+  const visible = selected === 'all' ? brands : brands.filter((b) => b.id === selected);
+
+  const { urgent, rest } = useMemo(() => {
+    const entries: Entry[] = visible.flatMap((brand) => brand.events.map((event) => ({ brand, event })));
+    // 끝나는 날이 가까운 순, 종료일 없는 이벤트는 맨 뒤
+    entries.sort((a, b) => (a.event.end ?? '9999').localeCompare(b.event.end ?? '9999'));
+    const isUrgent = (e: Entry) => {
+      const left = daysLeft(e.event);
+      return left !== null && left <= URGENT_DAYS;
+    };
+    return { urgent: entries.filter(isUrgent), rest: entries.filter((e) => !isUrgent(e)) };
+  }, [visible]);
+
+  const failed = brands.filter((b) => !b.ok);
 
   return (
     <View style={styles.container}>
       <SafeAreaView style={styles.safeArea} edges={['top']}>
-        <ScrollView contentContainerStyle={styles.content}>
-          <Text style={styles.title} accessibilityRole="header">
-            {title}
-          </Text>
-          <Text style={styles.updated}>마지막 갱신일 {fullDateKst(data.updatedAt)}</Text>
+        <ScrollView contentContainerStyle={styles.content} stickyHeaderIndices={brands.length > 1 ? [1] : []}>
+          <View style={styles.header}>
+            <Text style={styles.title} accessibilityRole="header">
+              {title}
+            </Text>
+            <Text style={styles.updated}>마지막 갱신일 {fullDateKst(data.updatedAt)}</Text>
+          </View>
 
-          {brands.length === 0 ? (
-            <View style={styles.emptyBox}>
-              <Text style={styles.emptyTitle}>준비 중이에요</Text>
-              <Text style={styles.empty}>곧 {title} 브랜드가 추가될 예정이에요.</Text>
+          {/* 브랜드 선택 칩 (브랜드가 2개 이상일 때만) */}
+          {brands.length > 1 ? (
+            <View style={styles.chipBar}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+                {[{ id: 'all', name: '전체' }, ...brands].map((b) => {
+                  const on = selected === b.id;
+                  return (
+                    <Pressable
+                      key={b.id}
+                      onPress={() => setSelected(b.id)}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: on }}
+                      style={[styles.chip, on && styles.chipOn]}>
+                      <Text style={[styles.chipText, on && styles.chipTextOn]}>{b.name}</Text>
+                    </Pressable>
+                  );
+                })}
+              </ScrollView>
             </View>
-          ) : (
-            brands.map((b) => <BrandSection key={b.id} brand={b} />)
-          )}
+          ) : null}
+
+          <View style={styles.list}>
+            {failed.length > 0 && (
+              <Text style={styles.warn}>
+                {failed.map((b) => b.name).join(', ')}: 오늘은 새 정보를 가져오지 못해 이전 정보를 보여드려요.
+              </Text>
+            )}
+
+            {brands.length === 0 ? (
+              <View style={styles.emptyBox}>
+                <Text style={styles.emptyTitle}>준비 중이에요</Text>
+                <Text style={styles.empty}>곧 {title} 브랜드가 추가될 예정이에요.</Text>
+              </View>
+            ) : urgent.length + rest.length === 0 ? (
+              <Text style={styles.empty}>진행 중인 이벤트가 없어요.</Text>
+            ) : (
+              <>
+                {urgent.length > 0 && (
+                  <>
+                    <SectionTitle count={urgent.length}>🔥 마감 임박</SectionTitle>
+                    {urgent.map((e) => (
+                      <EventCard key={e.event.url} entry={e} />
+                    ))}
+                  </>
+                )}
+                {rest.length > 0 && (
+                  <>
+                    <SectionTitle count={rest.length}>진행 중인 이벤트</SectionTitle>
+                    {rest.map((e) => (
+                      <EventCard key={e.event.url} entry={e} />
+                    ))}
+                  </>
+                )}
+              </>
+            )}
+
+            {/* 공식 이벤트 목록 전체 보기 */}
+            {visible.length > 0 && (
+              <View style={styles.officialBox}>
+                {visible.map((b) => (
+                  <Pressable key={b.id} onPress={() => open(b.officialUrl)} accessibilityRole="link" hitSlop={6}>
+                    <Text style={styles.link}>{b.name} 공식 이벤트 전체 보기 ›</Text>
+                  </Pressable>
+                ))}
+              </View>
+            )}
+          </View>
         </ScrollView>
       </SafeAreaView>
     </View>
@@ -132,36 +226,71 @@ export function EventsScreen({ title, category }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: '#F2F4F6' },
   safeArea: { flex: 1 },
   content: {
-    paddingHorizontal: Spacing.three,
-    paddingTop: Spacing.three,
     paddingBottom: BottomTabInset + Spacing.five,
-    gap: Spacing.four,
     maxWidth: 800,
     width: '100%',
     alignSelf: 'center',
   },
+  header: { paddingHorizontal: Spacing.three, paddingTop: Spacing.three, paddingBottom: Spacing.two, gap: 2 },
   title: { fontSize: 32, lineHeight: 40, fontWeight: '800', color: '#111111' },
-  updated: { fontSize: 16, color: '#4A4A4A', marginTop: -Spacing.three },
-  section: { gap: Spacing.two },
-  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  brandName: { fontSize: 24, lineHeight: 32, fontWeight: '700', color: '#111111' },
-  card: {
-    backgroundColor: '#F4F6F8',
-    borderRadius: 16,
-    padding: Spacing.three,
-    gap: Spacing.two,
+  updated: { fontSize: 15, color: '#4A4A4A' },
+
+  chipBar: { backgroundColor: '#F2F4F6', paddingVertical: Spacing.two },
+  chips: { paddingHorizontal: Spacing.three, gap: Spacing.two },
+  chip: {
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    borderRadius: 999,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#D5D9DE',
   },
-  pressed: { opacity: 0.7 },
-  cardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  period: { fontSize: 16, fontWeight: '600', color: '#333333' },
-  badge: { backgroundColor: '#E1E4E8', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 },
+  chipOn: { backgroundColor: '#111111', borderColor: '#111111' },
+  chipText: { fontSize: 16, fontWeight: '600', color: '#333333' },
+  chipTextOn: { color: '#FFFFFF' },
+
+  list: { paddingHorizontal: Spacing.three, gap: Spacing.three, paddingTop: Spacing.two },
+  sectionTitle: { fontSize: 22, lineHeight: 30, fontWeight: '800', color: '#111111', marginTop: Spacing.two },
+  sectionCount: { color: '#6B7280', fontWeight: '700' },
+
+  card: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: '#E1E4E8',
+  },
+  pressed: { opacity: 0.75 },
+  banner: { width: '100%', aspectRatio: 16 / 9, backgroundColor: '#E9ECEF' },
+  brandTag: {
+    position: 'absolute',
+    top: 10,
+    left: 10,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  brandTagText: { fontSize: 14, fontWeight: '700', color: '#FFFFFF' },
+  badge: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+  },
   badgeUrgent: { backgroundColor: '#D93025' },
-  badgeText: { fontSize: 14, fontWeight: '700', color: '#333333' },
+  badgeText: { fontSize: 14, fontWeight: '800', color: '#222222' },
   badgeTextUrgent: { color: '#FFFFFF' },
+  cardBody: { padding: Spacing.three, gap: 6 },
   eventTitle: { fontSize: 19, lineHeight: 27, fontWeight: '700', color: '#111111' },
+  period: { fontSize: 15, color: '#555555' },
+
+  officialBox: { gap: Spacing.three, paddingVertical: Spacing.three, alignItems: 'center' },
   link: { fontSize: 16, fontWeight: '600', color: '#0B57D0' },
   warn: { fontSize: 15, color: '#B3261E' },
   empty: { fontSize: 16, color: '#4A4A4A' },

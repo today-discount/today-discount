@@ -78,7 +78,8 @@ async function fetchKyochon() {
         title: decode(title),
         start,
         end: toIso(end),
-        url: `${base}/ing_view.asp?event_seq=${seq}`,
+        // PC 주소는 폰 브라우저에서 교촌 홈으로 튕겨서, 폰용 주소로 연결한다
+        url: `https://m.kyochon.com/event/event_view?event_seq=${seq}&event_kind=1`,
         image: images.get(seq) ?? null,
       });
     }
@@ -108,7 +109,7 @@ async function fetchGoobne() {
 
 const BRANDS = [
   { id: 'dominos', name: '도미노피자', category: 'pizza', officialUrl: 'https://web.dominos.co.kr/event/list?gubun=E0200', fetch: fetchDominos },
-  { id: 'kyochon', name: '교촌치킨', category: 'chicken', officialUrl: 'https://www.kyochon.com/event/ing.asp', fetch: fetchKyochon },
+  { id: 'kyochon', name: '교촌치킨', category: 'chicken', officialUrl: 'https://m.kyochon.com/event/event_list', fetch: fetchKyochon },
   { id: 'goobne', name: '굽네치킨', category: 'chicken', officialUrl: 'https://www.goobne.co.kr/brd/event/list_p', fetch: fetchGoobne },
 ];
 

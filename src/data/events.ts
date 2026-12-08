@@ -48,7 +48,8 @@ export const bundledEvents = bundled as EventsData;
 export async function loadEvents(): Promise<EventsData> {
   if (!EVENTS_URL) return bundledEvents;
   try {
-    const res = await fetch(EVENTS_URL);
+    // 폰이 예전 파일을 저장해 두고 다시 쓰지 않도록 항상 새로 받는다.
+    const res = await fetch(EVENTS_URL, { cache: 'no-store', headers: { 'Cache-Control': 'no-cache' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = (await res.json()) as EventsData;
     if (!Array.isArray(data.brands)) throw new Error('형식 오류');

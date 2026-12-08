@@ -35,7 +35,8 @@ export type EventsData = {
  * 예: https://raw.githubusercontent.com/<아이디>/<저장소>/main/src/data/events.json
  * 비워 두면 앱에 들어 있는 파일만 사용합니다.
  */
-export const EVENTS_URL = '';
+export const EVENTS_URL =
+  'https://raw.githubusercontent.com/today-discount/today-discount/main/src/data/events.json';
 
 export const bundledEvents = bundled as EventsData;
 

@@ -22,19 +22,13 @@ export default function AppTabs() {
       <TabList asChild>
         <CustomTabList>
           <TabTrigger name="home" href="/" asChild>
-            <TabButton>홈</TabButton>
+            <TabButton>피자</TabButton>
           </TabTrigger>
-          <TabTrigger name="discount" href="/discount" asChild>
-            <TabButton>할인</TabButton>
+          <TabTrigger name="chicken" href="/chicken" asChild>
+            <TabButton>치킨</TabButton>
           </TabTrigger>
-          <TabTrigger name="new-menu" href="/new-menu" asChild>
-            <TabButton>신메뉴</TabButton>
-          </TabTrigger>
-          <TabTrigger name="search" href="/search" asChild>
-            <TabButton>검색</TabButton>
-          </TabTrigger>
-          <TabTrigger name="favorites" href="/favorites" asChild>
-            <TabButton>관심</TabButton>
+          <TabTrigger name="burger" href="/burger" asChild>
+            <TabButton>햄버거</TabButton>
           </TabTrigger>
         </CustomTabList>
       </TabList>
@@ -64,7 +58,7 @@ export function CustomTabList(props: TabListProps) {
     <View {...props} style={styles.tabListContainer}>
       <ThemedView type="backgroundElement" style={styles.innerContainer}>
         <ThemedText type="smallBold" style={styles.brandText}>
-          Expo Starter
+          오늘의 할인
         </ThemedText>
 
         {props.children}

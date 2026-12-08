@@ -42,29 +42,25 @@ export default function AppTabs() {
         },
       }}>
       <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>홈</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="house.fill" md="home" />
+        <NativeTabs.Trigger.Label>피자</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="fork.knife" md="local_pizza" />
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="discount">
-        <NativeTabs.Trigger.Label>할인</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="tag.fill" md="sell" />
+      <NativeTabs.Trigger name="chicken">
+        <NativeTabs.Trigger.Label>치킨</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="bird.fill" md="set_meal" />
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="new-menu">
-        <NativeTabs.Trigger.Label>신메뉴</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="sparkles" md="new_releases" />
+      <NativeTabs.Trigger name="burger">
+        <NativeTabs.Trigger.Label>햄버거</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="takeoutbag.and.cup.and.straw.fill" md="lunch_dining" />
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="search">
-        <NativeTabs.Trigger.Label>검색</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="magnifyingglass" md="search" />
-      </NativeTabs.Trigger>
-
-      <NativeTabs.Trigger name="favorites">
-        <NativeTabs.Trigger.Label>관심</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="heart.fill" md="favorite" />
-      </NativeTabs.Trigger>
+      {/* 이전 탭 화면(더 이상 쓰지 않음)은 탭 바에서 숨김 */}
+      <NativeTabs.Trigger name="discount" hidden />
+      <NativeTabs.Trigger name="new-menu" hidden />
+      <NativeTabs.Trigger name="search" hidden />
+      <NativeTabs.Trigger name="favorites" hidden />
     </NativeTabs>
   );
 }

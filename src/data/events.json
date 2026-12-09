@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T21:47:38.674Z",
+  "updatedAt": "2026-12-09T21:59:28.177Z",
   "brands": [
     {
       "id": "dominos",
@@ -73,22 +73,6 @@
           "kind": "new"
         },
         {
-          "title": "도미노와 KBO가 만났다! Subzza 출시",
-          "start": "2025-04-04",
-          "end": "2026-12-31",
-          "url": "https://web.dominos.co.kr/event/viewHtml?seq=2322&gubun=E0200",
-          "image": "https://cdn.dominos.co.kr/admin/upload/event/20250401_0K1108Rw.jpg",
-          "kind": "new"
-        },
-        {
-          "title": "도미노 사이드 콤보 특가 & 콤보 밀 출시",
-          "start": "2023-05-19",
-          "end": "2026-12-31",
-          "url": "https://web.dominos.co.kr/event/viewHtml?seq=2072&gubun=E0200",
-          "image": "https://cdn.dominos.co.kr/admin/upload/event/20241220_kNsZxpFt.jpg",
-          "kind": "new"
-        },
-        {
           "title": "목요일 Special Day",
           "start": "2026-05-26",
           "end": "2027-12-31",
@@ -111,6 +95,22 @@
           "url": "https://web.dominos.co.kr/event/viewHtml?seq=2099&gubun=E0200",
           "image": "https://cdn.dominos.co.kr/admin/upload/event/20260318_I0NKeo9E.jpg",
           "kind": "deal"
+        },
+        {
+          "title": "도미노와 KBO가 만났다! Subzza 출시",
+          "start": "2025-04-04",
+          "end": "2027-12-31",
+          "url": "https://web.dominos.co.kr/event/viewHtml?seq=2322&gubun=E0200",
+          "image": "https://cdn.dominos.co.kr/admin/upload/event/20250401_0K1108Rw.jpg",
+          "kind": "new"
+        },
+        {
+          "title": "도미노 사이드 콤보 특가 & 콤보 밀 출시",
+          "start": "2023-05-19",
+          "end": "2027-12-31",
+          "url": "https://web.dominos.co.kr/event/viewHtml?seq=2072&gubun=E0200",
+          "image": "https://cdn.dominos.co.kr/admin/upload/event/20241220_kNsZxpFt.jpg",
+          "kind": "new"
         },
         {
           "title": "도미노피자 금액상품권 출시",
@@ -266,22 +266,6 @@
       "officialUrl": "https://www.goobne.co.kr/brd/event/list_p",
       "ok": true,
       "events": [
-        {
-          "title": "굽네 신메뉴 소식받고 선물받자!",
-          "start": "2026-12-01",
-          "end": "2026-12-09",
-          "url": "https://www.goobne.co.kr/brd/event/view_p?seq=90565",
-          "image": "https://www.goobne.co.kr/img/board/228833b66edb424eb108d03202d8199d.png",
-          "kind": "new"
-        },
-        {
-          "title": "올 겨울 맛있는 크리스마스 선물!",
-          "start": "2026-12-04",
-          "end": "2026-12-27",
-          "url": "https://www.goobne.co.kr/brd/event/view_p?seq=90603",
-          "image": "https://www.goobne.co.kr/img/board/199d66c83ee943759b5eda996397e8c9.png",
-          "kind": "deal"
-        },
         {
           "title": "굽네 온라인 주문하기 멤버십 쿠폰 사용 가이드",
           "start": "2025-09-29",

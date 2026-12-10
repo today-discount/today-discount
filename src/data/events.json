@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T21:59:28.177Z",
+  "updatedAt": "2026-12-10T22:09:46.057Z",
   "brands": [
     {
       "id": "dominos",
@@ -8,22 +8,6 @@
       "officialUrl": "https://web.dominos.co.kr/event/list?gubun=E0200",
       "ok": true,
       "events": [
-        {
-          "title": "신제품 사이드디시 더블 크런치 치킨텐더 출시!",
-          "start": "2026-10-19",
-          "end": "2026-12-10",
-          "url": "https://web.dominos.co.kr/event/viewHtml?seq=2480&gubun=E0200",
-          "image": "https://cdn.dominos.co.kr/admin/upload/event/20261019_y7vo4gCU.jpg",
-          "kind": "new"
-        },
-        {
-          "title": "무진장 슈림프 스테이크 신제품 출시!",
-          "start": "2026-07-16",
-          "end": "2026-12-10",
-          "url": "https://web.dominos.co.kr/event/viewHtml?seq=2454&gubun=E0200",
-          "image": "https://cdn.dominos.co.kr/admin/upload/event/20261012_6LMJ69Xv.jpg",
-          "kind": "new"
-        },
         {
           "title": "12/11(금) Coming soon, 올 겨울엔 도미노 신제품이라구!",
           "start": "2026-12-08",
@@ -266,6 +250,14 @@
       "officialUrl": "https://www.goobne.co.kr/brd/event/list_p",
       "ok": true,
       "events": [
+        {
+          "title": "올 겨울 맛있는 크리스마스 선물!",
+          "start": "2026-12-04",
+          "end": "2026-12-27",
+          "url": "https://www.goobne.co.kr/brd/event/view_p?seq=90603",
+          "image": "https://www.goobne.co.kr/img/board/199d66c83ee943759b5eda996397e8c9.png",
+          "kind": "deal"
+        },
         {
           "title": "굽네 온라인 주문하기 멤버십 쿠폰 사용 가이드",
           "start": "2025-09-29",

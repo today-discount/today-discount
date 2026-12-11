@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T22:09:46.057Z",
+  "updatedAt": "2026-12-11T21:58:06.547Z",
   "brands": [
     {
       "id": "dominos",
@@ -9,19 +9,11 @@
       "ok": true,
       "events": [
         {
-          "title": "12/11(금) Coming soon, 올 겨울엔 도미노 신제품이라구!",
-          "start": "2026-12-08",
-          "end": "2026-12-11",
-          "url": "https://web.dominos.co.kr/event/viewHtml?seq=2496&gubun=E0200",
-          "image": "https://cdn.dominos.co.kr/admin/upload/event/20261204_aIWTN03q.jpg",
-          "kind": "new"
-        },
-        {
           "title": "도미노스데이: 모든 피자 포장 40% 할인",
           "start": "2026-12-01",
           "end": "2026-12-29",
           "url": "https://web.dominos.co.kr/event/viewHtml?seq=2184&gubun=E0200",
-          "image": "https://cdn.dominos.co.kr/admin/upload/event/20261126_Fr2JNj2E.jpg",
+          "image": "https://cdn.dominos.co.kr/admin/upload/event/20261211_N2dxWc06.jpg",
           "kind": "deal"
         },
         {
@@ -54,6 +46,14 @@
           "end": "2026-12-31",
           "url": "https://web.dominos.co.kr/event/viewHtml?seq=2478&gubun=E0200",
           "image": "https://cdn.dominos.co.kr/admin/upload/event/20260930_1S2b6N3L.jpg",
+          "kind": "new"
+        },
+        {
+          "title": "New 라구 스테이크 피자 & 라구라구 파스타 신제품 출시!",
+          "start": "2026-12-11",
+          "end": "2027-03-04",
+          "url": "https://web.dominos.co.kr/event/viewHtml?seq=2497&gubun=E0200",
+          "image": "https://cdn.dominos.co.kr/admin/upload/event/20261207_yi0yz6J0.jpg",
           "kind": "new"
         },
         {
@@ -207,6 +207,14 @@
           "end": "2026-12-20",
           "url": "https://m.kyochon.com/event/event_view?event_seq=646&event_kind=1",
           "image": "https://www.kyochon.com/uploadFiles/TB_EVENT/A_TaleOfCities_event_banner.jpg",
+          "kind": "deal"
+        },
+        {
+          "title": "[교촌] 12월 럭키박스",
+          "start": "2026-12-10",
+          "end": "2026-12-30",
+          "url": "https://m.kyochon.com/event/event_view?event_seq=647&event_kind=1",
+          "image": "https://www.kyochon.com/uploadFiles/TB_EVENT/lucky%20box_list.jpg",
           "kind": "deal"
         },
         {

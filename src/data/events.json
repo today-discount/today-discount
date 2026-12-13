@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T21:58:56.055Z",
+  "updatedAt": "2026-12-13T21:54:37.291Z",
   "brands": [
     {
       "id": "dominos",
@@ -185,22 +185,6 @@
       "officialUrl": "https://m.kyochon.com/event/event_list",
       "ok": true,
       "events": [
-        {
-          "title": "NEW 소이파닭편육 x 은하수 막걸리",
-          "start": "2026-11-23",
-          "end": "2026-12-13",
-          "url": "https://m.kyochon.com/event/event_view?event_seq=642&event_kind=1",
-          "image": "https://www.kyochon.com/uploadFiles/TB_EVENT/list(32).jpg",
-          "kind": "new"
-        },
-        {
-          "title": "NEW 소이파닭편육",
-          "start": "2026-11-23",
-          "end": "2026-12-13",
-          "url": "https://m.kyochon.com/event/event_view?event_seq=643&event_kind=1",
-          "image": "https://www.kyochon.com/uploadFiles/TB_EVENT/list(33).jpg",
-          "kind": "new"
-        },
         {
           "title": "[교촌] 12월 무나매표소",
           "start": "2026-12-07",

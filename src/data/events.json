@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T21:54:37.291Z",
+  "updatedAt": "2026-12-14T21:54:05.116Z",
   "brands": [
     {
       "id": "dominos",
@@ -199,6 +199,14 @@
           "end": "2026-12-30",
           "url": "https://m.kyochon.com/event/event_view?event_seq=647&event_kind=1",
           "image": "https://www.kyochon.com/uploadFiles/TB_EVENT/lucky%20box_list.jpg",
+          "kind": "deal"
+        },
+        {
+          "title": "[교촌]한상세트 2,000원 할인",
+          "start": "2026-12-14",
+          "end": "2026-12-31",
+          "url": "https://m.kyochon.com/event/event_view?event_seq=648&event_kind=1",
+          "image": "https://www.kyochon.com/uploadFiles/TB_EVENT/evt_t.png",
           "kind": "deal"
         },
         {

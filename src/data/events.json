@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T21:29:53.635Z",
+  "updatedAt": "2026-12-17T21:29:25.236Z",
   "brands": [
     {
       "id": "dominos",
@@ -23,14 +23,6 @@
           "url": "https://web.dominos.co.kr/event/viewHtml?seq=2492&gubun=E0200",
           "image": "https://cdn.dominos.co.kr/admin/upload/event/20261123_kTBVKQ7R.jpg",
           "kind": "deal"
-        },
-        {
-          "title": "가나디 한정판 굿즈 스페셜 딜 출시!",
-          "start": "2026-11-25",
-          "end": "2026-12-31",
-          "url": "https://web.dominos.co.kr/event/viewHtml?seq=2494&gubun=E0200",
-          "image": "https://cdn.dominos.co.kr/admin/upload/event/20261201_5kR1Xr1c.jpg",
-          "kind": "new"
         },
         {
           "title": "하나 나라사랑카드 캐시백 이벤트",

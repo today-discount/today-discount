@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T21:22:22.572Z",
+  "updatedAt": "2026-12-20T21:35:42.443Z",
   "brands": [
     {
       "id": "dominos",
@@ -177,14 +177,6 @@
       "officialUrl": "https://m.kyochon.com/event/event_list",
       "ok": true,
       "events": [
-        {
-          "title": "[교촌] 12월 무나매표소",
-          "start": "2026-12-07",
-          "end": "2026-12-20",
-          "url": "https://m.kyochon.com/event/event_view?event_seq=646&event_kind=1",
-          "image": "https://www.kyochon.com/uploadFiles/TB_EVENT/A_TaleOfCities_event_banner.jpg",
-          "kind": "deal"
-        },
         {
           "title": "[교촌] 12월 럭키박스",
           "start": "2026-12-10",

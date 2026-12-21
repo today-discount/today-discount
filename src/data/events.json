@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T21:35:42.443Z",
+  "updatedAt": "2026-12-21T21:30:11.765Z",
   "brands": [
     {
       "id": "dominos",
@@ -198,7 +198,7 @@
           "start": "2026-12-01",
           "end": "2026-12-31",
           "url": "https://m.kyochon.com/event/event_view?event_seq=645&event_kind=1",
-          "image": "https://www.kyochon.com/uploadFiles/TB_EVENT/thanks_bn.png",
+          "image": "https://www.kyochon.com/uploadFiles/TB_EVENT/evt_t(0).png",
           "kind": "deal"
         },
         {
@@ -234,6 +234,14 @@
       "officialUrl": "https://www.goobne.co.kr/brd/event/list_p",
       "ok": true,
       "events": [
+        {
+          "title": "굽네 연말 감사제! 올해 마지막 굽네 치킨&피자 할인",
+          "start": "2026-12-21",
+          "end": "2026-12-27",
+          "url": "https://www.goobne.co.kr/brd/event/view_p?seq=90760",
+          "image": "https://www.goobne.co.kr/img/board/d9ddc911893a4c879c9a45985195cd5b.png",
+          "kind": "deal"
+        },
         {
           "title": "올 겨울 맛있는 크리스마스 선물!",
           "start": "2026-12-04",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T21:24:44.296Z",
+  "updatedAt": "2026-12-27T21:24:58.454Z",
   "brands": [
     {
       "id": "dominos",
@@ -242,22 +242,6 @@
       "officialUrl": "https://www.goobne.co.kr/brd/event/list_p",
       "ok": true,
       "events": [
-        {
-          "title": "굽네 연말 감사제! 올해 마지막 굽네 치킨&피자 할인",
-          "start": "2026-12-21",
-          "end": "2026-12-27",
-          "url": "https://www.goobne.co.kr/brd/event/view_p?seq=90760",
-          "image": "https://www.goobne.co.kr/img/board/d9ddc911893a4c879c9a45985195cd5b.png",
-          "kind": "deal"
-        },
-        {
-          "title": "올 겨울 맛있는 크리스마스 선물!",
-          "start": "2026-12-04",
-          "end": "2026-12-27",
-          "url": "https://www.goobne.co.kr/brd/event/view_p?seq=90603",
-          "image": "https://www.goobne.co.kr/img/board/199d66c83ee943759b5eda996397e8c9.png",
-          "kind": "deal"
-        },
         {
           "title": "굽네 온라인 주문하기 멤버십 쿠폰 사용 가이드",
           "start": "2025-09-29",

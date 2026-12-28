@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T21:24:58.454Z",
+  "updatedAt": "2026-12-28T21:29:52.567Z",
   "brands": [
     {
       "id": "dominos",
@@ -8,14 +8,6 @@
       "officialUrl": "https://web.dominos.co.kr/event/list?gubun=E0200",
       "ok": true,
       "events": [
-        {
-          "title": "도미노는 고객님을 사랑해! 포장 50% 할인",
-          "start": "2026-12-24",
-          "end": "2026-12-28",
-          "url": "https://web.dominos.co.kr/event/viewHtml?seq=2499&gubun=E0200",
-          "image": "https://cdn.dominos.co.kr/admin/upload/event/20261222_vB9kvcnM.jpg",
-          "kind": "deal"
-        },
         {
           "title": "도미노스데이: 모든 피자 포장 40% 할인",
           "start": "2026-12-01",

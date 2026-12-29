@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T21:29:52.567Z",
+  "updatedAt": "2026-12-29T21:31:28.991Z",
   "brands": [
     {
       "id": "dominos",
@@ -8,14 +8,6 @@
       "officialUrl": "https://web.dominos.co.kr/event/list?gubun=E0200",
       "ok": true,
       "events": [
-        {
-          "title": "도미노스데이: 모든 피자 포장 40% 할인",
-          "start": "2026-12-01",
-          "end": "2026-12-29",
-          "url": "https://web.dominos.co.kr/event/viewHtml?seq=2184&gubun=E0200",
-          "image": "https://cdn.dominos.co.kr/admin/upload/event/20261211_N2dxWc06.jpg",
-          "kind": "deal"
-        },
         {
           "title": "12월 KT 달.달.혜택",
           "start": "2026-12-01",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T21:31:28.991Z",
+  "updatedAt": "2026-12-30T23:29:10.662Z",
   "brands": [
     {
       "id": "dominos",
@@ -31,6 +31,14 @@
           "url": "https://web.dominos.co.kr/event/viewHtml?seq=2478&gubun=E0200",
           "image": "https://cdn.dominos.co.kr/admin/upload/event/20260930_1S2b6N3L.jpg",
           "kind": "new"
+        },
+        {
+          "title": "2027, 행운이 시작되는 도미노 스트리트!",
+          "start": "2026-12-30",
+          "end": "2027-02-28",
+          "url": "https://web.dominos.co.kr/event/viewHtml?seq=2501&gubun=E0200",
+          "image": "https://cdn.dominos.co.kr/admin/upload/event/20261228_HdG9WSsk.jpg",
+          "kind": "deal"
         },
         {
           "title": "New 라구 스테이크 피자 & 라구라구 파스타 신제품 출시!",
@@ -170,14 +178,6 @@
       "ok": true,
       "events": [
         {
-          "title": "[교촌] 12월 럭키박스",
-          "start": "2026-12-10",
-          "end": "2026-12-30",
-          "url": "https://m.kyochon.com/event/event_view?event_seq=647&event_kind=1",
-          "image": "https://www.kyochon.com/uploadFiles/TB_EVENT/lucky%20box_list.jpg",
-          "kind": "deal"
-        },
-        {
           "title": "[교촌]한상세트 2,000원 할인",
           "start": "2026-12-14",
           "end": "2026-12-31",
@@ -215,6 +215,14 @@
           "end": "2026-12-31",
           "url": "https://m.kyochon.com/event/event_view?event_seq=448&event_kind=1",
           "image": "https://www.kyochon.com/uploadFiles/TB_EVENT/PC+MO%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EB%B0%B0%EB%84%88%20(1)(2).jpg",
+          "kind": "deal"
+        },
+        {
+          "title": "교촌 앤 밀스 1호점 오픈",
+          "start": "2026-12-30",
+          "end": "2027-01-31",
+          "url": "https://m.kyochon.com/event/event_view?event_seq=649&event_kind=1",
+          "image": "https://www.kyochon.com/uploadFiles/TB_EVENT/EventBanner(0).png",
           "kind": "deal"
         }
       ]

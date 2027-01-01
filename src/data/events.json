@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T21:28:44.166Z",
+  "updatedAt": "2027-01-01T21:26:37.723Z",
   "brands": [
     {
       "id": "dominos",
@@ -186,6 +186,14 @@
       "officialUrl": "https://www.goobne.co.kr/brd/event/list_p",
       "ok": true,
       "events": [
+        {
+          "title": "오늘 저녁 같이 굽네 시켜 먹을래? 1월 굽타임",
+          "start": "2027-01-01",
+          "end": "2027-01-31",
+          "url": "https://www.goobne.co.kr/brd/event/view_p?seq=91027",
+          "image": "https://www.goobne.co.kr/img/board/638a5daab17c4dc38f3f413d36775203.jpg",
+          "kind": "deal"
+        },
         {
           "title": "굽네 온라인 주문하기 멤버십 쿠폰 사용 가이드",
           "start": "2025-09-29",
